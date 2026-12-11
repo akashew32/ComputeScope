@@ -7,23 +7,29 @@ GPU catalog, provider comparison, offer history, workload demand, organization
 analytics, market coverage, price exposure, spot/on-demand comparison and budget
 scenarios. It runs from the same Node server as the API, with no frontend build.
 
-**Start here:** [Windows/macOS local demo guide](LOCAL_DEMO.md).
+**Use the existing team Neon database:** follow the
+[Windows/macOS teammate quickstart](docs/TEAM_DEMO_QUICKSTART.md). The shared
+database was updated and verified on December 11 at 1:35 p.m. Eastern. Keep your
+authorized connection in the ignored `.env`, then run:
 
 ```text
 npm ci
-npm run demo:setup
+npm run doctor
 npm start
 ```
 
-The automatic local setup requires Node.js 24 and a running Docker Desktop.
-For an existing team database, set `DATABASE_URL` in `.env` and use `npm run
-doctor` followed by `npm start`. Open **http://127.0.0.1:3000**.
+Use Node.js 24. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
+Open **http://127.0.0.1:3000**. Existing Neon users do not need Docker or another
+data import. For a separate local database, use the
+[local demo guide](LOCAL_DEMO.md); its `demo:setup` command requires Docker Desktop.
 
 **Frontend and rental-match update:** the three packaged real captures contain
 2,077 observations. The December 11, 12:50 p.m. Eastern capture includes an
 explicitly available exact A100 SXM4 80GB quote, so default Q7 matching and Q10
-budget selection now have results. To add these captures to an existing team
-database, use its authorized owner connection in `.env`, then run
+budget selection now have results. The existing team Neon database already has
+these captures; [the verification receipt](docs/testing/neon-live-verification.json)
+records 169,020 Q7 matched jobs and 69 Q10 selections. To add these captures to a
+different existing database, use its authorized owner connection in `.env`, then run
 `npm run demo:update-rentals`. This does not recreate the schema or change the
 workload data. See the [items 1–2 handoff](docs/rental-match-resolution.md) for
 verified results, real history examples and the remaining spot-scenario caveat.

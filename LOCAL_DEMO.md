@@ -59,6 +59,12 @@ dependencies.
 
 ## Option B: connect to the team's existing PostgreSQL database
 
+The existing team Neon database was updated and verified on December 11, 2026,
+at 1:35 p.m. Eastern: 2,077 observations, three captures, 169,020 Q7 matched jobs
+and 69 Q10 selections at the default settings. Normal teammate startup needs
+the updated code and your private connection, with no additional data import.
+See [the teammate quickstart](docs/TEAM_DEMO_QUICKSTART.md).
+
 Create an untracked `.env` in the repository root with the authorized connection
 string supplied by the team. Preserve any TLS parameters that account requires.
 
@@ -82,7 +88,7 @@ imports and index creation are separate owner-account operations. Do not run
 `db:setup` over an existing populated database. `demo:setup` deliberately refuses
 to seed a configured remote database.
 
-To resolve the old 593-observation / one-capture state, use an authorized
+For a different database still in the old 593-observation / one-capture state, use an authorized
 database-owner connection in `.env` and run `npm run demo:update-rentals`.
 It verifies and imports the three packaged captures without recreating the
 schema or modifying workload rows. Run `npm run demo:diagnose-rentals` to check
