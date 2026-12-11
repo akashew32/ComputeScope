@@ -22,6 +22,15 @@ function checkParams(params, allowed) {
   }
 }
 
+// A recorded-price scenario may use a quote even when that listing was not
+// available. Keep exact hardware, USD, latest capture and latest revision rules.
+// This is a fixed SQL variant, never interpolation of a user-supplied string.
+function scopedQuotes(sql, params) {
+  const scope = params.get('quote_scope') ?? 'available';
+  if (!['available', 'recorded'].includes(scope)) badRequest('quote_scope must be available or recorded.');
+  return scope === 'recorded' ? sql.replace(/\n[ \t]+AND r\.available IS TRUE\b/, '') : sql;
+}
+
 function validText(value) {
   if (value === null) return null;
   if (!value.trim() || value.length > 100 || /[\u0000-\u001f\u007f]/.test(value)) {
@@ -57,18 +66,20 @@ export async function getOrganizationDemand(db, params, limit, offset) {
 }
 
 export async function getWorkloadMarketCoverage(db, params, limit, offset) {
-  checkParams(params, ['organization_id']);
+  checkParams(params, ['organization_id', 'quote_scope']);
+  const sql = scopedQuotes(coverageSql, params);
   return db.query(`
-    SELECT q.* FROM (${coverageSql}) AS q
+    SELECT q.* FROM (${sql}) AS q
     WHERE ($1::text IS NULL OR q.organization_id = $1)
     ORDER BY q.matched_job_pct, q.total_jobs DESC, q.organization_id
     LIMIT $2 OFFSET $3`, [validText(params.get('organization_id')), limit, offset]);
 }
 
 export async function getOrganizationPriceExposure(db, params, limit, offset) {
-  checkParams(params, ['organization_id']);
+  checkParams(params, ['organization_id', 'quote_scope']);
+  const sql = scopedQuotes(exposureSql, params);
   return db.query(`
-    SELECT q.* FROM (${exposureSql}) AS q
+    SELECT q.* FROM (${sql}) AS q
     WHERE ($1::text IS NULL OR q.organization_id = $1)
     ORDER BY q.lowest_quote_scenario_usd DESC NULLS LAST, q.organization_id
     LIMIT $2 OFFSET $3`, [validText(params.get('organization_id')), limit, offset]);

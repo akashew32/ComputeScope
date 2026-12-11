@@ -1,0 +1,26 @@
+HTTP rental market
+HTTP exact GPU catalog
+HTTP provider summary
+HTTP observed offer history
+HTTP workload summary
+HTTP organization demand
+HTTP available-quote coverage
+HTTP available-quote cost scenario
+HTTP available-quote mode comparison
+HTTP available-quote budget scenario
+HTTP recorded-price coverage
+HTTP recorded-price cost scenario
+HTTP recorded-price mode comparison
+HTTP recorded-price budget scenario (500 candidates)
+API database error { code: '57014' }
+file:///workspace/scratch/c67b20d5575f/ComputeScope/scripts/benchmark-http.mjs:70
+    if(!response.ok)throw new Error(`${url}: HTTP ${response.status} ${body.error?.code??''}`);
+                          ^
+
+Error: /api/budget-allocation?quote_scope=recorded&candidate_limit=500&limit=500: HTTP 504 QUERY_TIMEOUT
+    at request (file:///workspace/scratch/c67b20d5575f/ComputeScope/scripts/benchmark-http.mjs:70:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async measure (file:///workspace/scratch/c67b20d5575f/ComputeScope/scripts/benchmark-http.mjs:77:20)
+    at async file:///workspace/scratch/c67b20d5575f/ComputeScope/scripts/benchmark-http.mjs:91:18
+
+Node.js v24.24.0

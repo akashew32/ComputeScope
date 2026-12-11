@@ -6,7 +6,12 @@
   "engines": { "node": "24.x" },
   "scripts": {
     "start": "node --env-file-if-exists=.env server/app.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "demo:setup": "node scripts/demo-setup.mjs",
+    "doctor": "node --env-file-if-exists=.env scripts/doctor.mjs",
+    "smoke": "node --env-file-if-exists=.env scripts/smoke.mjs",
+    "db:optimize": "node --env-file-if-exists=.env scripts/apply-optimizations.mjs",
+    "benchmark:queries": "node --env-file-if-exists=.env scripts/benchmark-queries.mjs",
     "db:setup": "node --env-file-if-exists=.env scripts/setup-db.mjs",
     "db:guest": "node --env-file-if-exists=.env scripts/create-guest.mjs",
     "capture:lium": "node scripts/capture-lium.mjs",

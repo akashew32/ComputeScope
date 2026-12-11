@@ -1,5 +1,32 @@
 # ComputeScope
 
+## Milestone 5 web application
+
+The complete browser interface covers all ten SQL/API features: rental search,
+GPU catalog, provider comparison, offer history, workload demand, organization
+analytics, market coverage, price exposure, spot/on-demand comparison and budget
+scenarios. It runs from the same Node server as the API, with no frontend build.
+
+**Start here:** [Windows/macOS local demo guide](LOCAL_DEMO.md).
+
+```text
+npm ci
+npm run demo:setup
+npm start
+```
+
+The automatic local setup requires Node.js 24 and a running Docker Desktop.
+For an existing team database, set `DATABASE_URL` in `.env` and use `npm run
+doctor` followed by `npm start`. Open **http://127.0.0.1:3000**.
+
+Recorded-price mode is an explicit cost scenario that can include unavailable
+quotes; available-only matching remains the default. See the
+[quote-scope API notes](docs/api/quote-scope.md),
+[measured performance evidence](docs/performance.md), and
+[demo narration script](docs/demo/RECORDING_SCRIPT.md).
+
+---
+
 GPU rental listings from Lium and Alibaba workload data, using PostgreSQL. The ten application queries are in [`sql_queries/`](sql_queries/).
 
 ## Populate the database

@@ -1,0 +1,1469 @@
+{
+  "measured_at": "2026-12-11T16:18:03.969Z",
+  "repetitions": 7,
+  "warmups": 1,
+  "completed": false,
+  "runtime": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+  },
+  "method": "Two local HTTP servers share the same database pool and optimized SQL. One has caching disabled; one has a 30-second response cache. Each case gets one warmup plus measured repetitions. Duration includes localhost HTTP response and JSON parsing, excludes browser rendering and external network latency.",
+  "comparison": "optimized-SQL uncached HTTP versus response-cache HIT; not original SQL versus optimized SQL",
+  "cases": [
+    {
+      "query_id": "01",
+      "label": "rental market",
+      "path": "/api/rentals",
+      "quote_scope": null,
+      "before": {
+        "durations_ms": [
+          18.336,
+          13.231,
+          11.179,
+          15.838,
+          13.166,
+          11.433,
+          18.116
+        ],
+        "median_ms": 13.231,
+        "min_ms": 11.179,
+        "max_ms": 18.336,
+        "returned_rows": 100,
+        "result_sha256": "8e1a6caf2107d87ef7bccb864315355768a9a381f11e975f1308e70a1bd0ee7c",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=12.021, total;dur=12.218"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=9.718, total;dur=9.799"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=8.502, total;dur=8.586"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=10.037, total;dur=10.176"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=9.191, total;dur=9.267"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=8.490, total;dur=8.599"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=12.992, total;dur=13.104"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          4.663,
+          1.964,
+          7.345,
+          4.682,
+          3.857,
+          3.192,
+          2.419
+        ],
+        "median_ms": 3.857,
+        "min_ms": 1.964,
+        "max_ms": 7.345,
+        "returned_rows": 100,
+        "result_sha256": "8e1a6caf2107d87ef7bccb864315355768a9a381f11e975f1308e70a1bd0ee7c",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.103"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.049"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.081"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.592"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.196"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.042"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.050"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 3.43,
+      "latency_reduction_pct": 70.849
+    },
+    {
+      "query_id": "02",
+      "label": "exact GPU catalog",
+      "path": "/api/gpus",
+      "quote_scope": null,
+      "before": {
+        "durations_ms": [
+          6.591,
+          6.672,
+          7.75,
+          12.48,
+          8.172,
+          10.272,
+          8.218
+        ],
+        "median_ms": 8.172,
+        "min_ms": 6.591,
+        "max_ms": 12.48,
+        "returned_rows": 1,
+        "result_sha256": "eb6b4d51368c7b81d8c5233b958a6c56dd21e9a9f941c178dde7ad43a3fefabd",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=5.763, total;dur=5.810"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=5.730, total;dur=5.775"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=5.852, total;dur=5.927"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=9.716, total;dur=9.758"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=7.307, total;dur=7.350"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=7.697, total;dur=7.743"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=7.373, total;dur=7.411"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          2.527,
+          0.689,
+          5.309,
+          2.643,
+          1.091,
+          2.712,
+          2.086
+        ],
+        "median_ms": 2.527,
+        "min_ms": 0.689,
+        "max_ms": 5.309,
+        "returned_rows": 1,
+        "result_sha256": "eb6b4d51368c7b81d8c5233b958a6c56dd21e9a9f941c178dde7ad43a3fefabd",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.081"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.067"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.034"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.081"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.038"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.055"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.029"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 3.234,
+      "latency_reduction_pct": 69.077
+    },
+    {
+      "query_id": "03",
+      "label": "provider summary",
+      "path": "/api/providers",
+      "quote_scope": null,
+      "before": {
+        "durations_ms": [
+          11.251,
+          8.131,
+          8.975,
+          8.363,
+          7.473,
+          11.564,
+          7.519
+        ],
+        "median_ms": 8.363,
+        "min_ms": 7.473,
+        "max_ms": 11.564,
+        "returned_rows": 1,
+        "result_sha256": "fa5c71ae7273e8bd5ea34fc02dfb8b07d2d618e9a2269643fbc33e335abcf463",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=6.680, total;dur=7.403"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=7.223, total;dur=7.291"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=6.762, total;dur=6.806"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=7.325, total;dur=7.397"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=6.746, total;dur=6.784"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=9.308, total;dur=9.351"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=6.821, total;dur=6.862"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          0.665,
+          2.907,
+          4.563,
+          2.793,
+          3.794,
+          1.594,
+          4.273
+        ],
+        "median_ms": 2.907,
+        "min_ms": 0.665,
+        "max_ms": 4.563,
+        "returned_rows": 1,
+        "result_sha256": "fa5c71ae7273e8bd5ea34fc02dfb8b07d2d618e9a2269643fbc33e335abcf463",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.087"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.051"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=1.319"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.057"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.038"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.039"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.046"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 2.877,
+      "latency_reduction_pct": 65.24
+    },
+    {
+      "query_id": "04",
+      "label": "observed offer history",
+      "path": "/api/offers/2/history",
+      "quote_scope": null,
+      "before": {
+        "durations_ms": [
+          3.002,
+          1.914,
+          2.644,
+          2.625,
+          2.88,
+          2.743,
+          4.895
+        ],
+        "median_ms": 2.743,
+        "min_ms": 1.914,
+        "max_ms": 4.895,
+        "returned_rows": 2,
+        "result_sha256": "6ecaca36c58b3747ade14a0c00dec7bcc13ce8c6966fb9184a6d0ae113cb8537",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1.137, total;dur=1.277"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1.148, total;dur=1.188"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1.945, total;dur=1.992"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1.843, total;dur=1.883"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=0.816, total;dur=0.860"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=0.912, total;dur=0.960"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1.652, total;dur=1.697"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          1.099,
+          1.146,
+          1.215,
+          2.294,
+          0.904,
+          3.664,
+          0.654
+        ],
+        "median_ms": 1.146,
+        "min_ms": 0.654,
+        "max_ms": 3.664,
+        "returned_rows": 2,
+        "result_sha256": "6ecaca36c58b3747ade14a0c00dec7bcc13ce8c6966fb9184a6d0ae113cb8537",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.085"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.302"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.037"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.074"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.043"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.033"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.035"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 2.394,
+      "latency_reduction_pct": 58.221
+    },
+    {
+      "query_id": "05",
+      "label": "workload summary",
+      "path": "/api/workloads/summary",
+      "quote_scope": null,
+      "before": {
+        "durations_ms": [
+          1890.392,
+          1437.441,
+          1490.313,
+          1761.13,
+          1050.24,
+          1107.155,
+          977.224
+        ],
+        "median_ms": 1437.441,
+        "min_ms": 977.224,
+        "max_ms": 1890.392,
+        "returned_rows": 12,
+        "result_sha256": "2cbd89fabdafc84b7a9cb5b2c52671768a26d51ca417b239ec5f09975dea374d",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1881.555, total;dur=1881.671"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1433.609, total;dur=1433.718"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1481.952, total;dur=1482.029"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1758.915, total;dur=1759.134"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1044.128, total;dur=1044.224"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1098.321, total;dur=1098.396"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=972.685, total;dur=972.776"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          8.442,
+          2.119,
+          0.907,
+          2.324,
+          2.884,
+          1.096,
+          1.544
+        ],
+        "median_ms": 2.119,
+        "min_ms": 0.907,
+        "max_ms": 8.442,
+        "returned_rows": 12,
+        "result_sha256": "2cbd89fabdafc84b7a9cb5b2c52671768a26d51ca417b239ec5f09975dea374d",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.116"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=1.148"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.041"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.035"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.064"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.039"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.080"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 678.358,
+      "latency_reduction_pct": 99.853
+    },
+    {
+      "query_id": "06",
+      "label": "organization demand",
+      "path": "/api/organizations/demand",
+      "quote_scope": null,
+      "before": {
+        "durations_ms": [
+          508.315,
+          578.016,
+          457.693,
+          451.744,
+          394.436,
+          369.957,
+          394.25
+        ],
+        "median_ms": 451.744,
+        "min_ms": 369.957,
+        "max_ms": 578.016,
+        "returned_rows": 84,
+        "result_sha256": "9b8b70d21d4c54e72b3e3e956b9c28504716899735019b671a8b43115781c51d",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=506.317, total;dur=506.384"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=497.139, total;dur=497.340"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=455.099, total;dur=455.241"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=450.092, total;dur=450.198"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=388.460, total;dur=388.545"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=366.783, total;dur=366.864"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=385.866, total;dur=386.178"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          6.578,
+          1.062,
+          3.545,
+          4.185,
+          0.766,
+          2.442,
+          2.234
+        ],
+        "median_ms": 2.442,
+        "min_ms": 0.766,
+        "max_ms": 6.578,
+        "returned_rows": 84,
+        "result_sha256": "9b8b70d21d4c54e72b3e3e956b9c28504716899735019b671a8b43115781c51d",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.118"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.043"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.048"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.038"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.038"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.039"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.038"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 184.989,
+      "latency_reduction_pct": 99.459
+    },
+    {
+      "query_id": "07",
+      "label": "available-quote coverage",
+      "path": "/api/organizations/market-coverage",
+      "quote_scope": "available",
+      "before": {
+        "durations_ms": [
+          447.15,
+          458.007,
+          363.227,
+          519.704,
+          481.458,
+          369.79,
+          438.046
+        ],
+        "median_ms": 447.15,
+        "min_ms": 363.227,
+        "max_ms": 519.704,
+        "returned_rows": 84,
+        "result_sha256": "e3685b2a5e7a7eecbf29529bf5ee8bc7bc39f5fee29a28e73a461f0de5c4cab7",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=442.700, total;dur=442.777"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=436.011, total;dur=436.170"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=361.162, total;dur=361.268"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=515.083, total;dur=515.164"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=478.982, total;dur=479.048"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=364.399, total;dur=365.466"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=431.579, total;dur=431.650"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          4.522,
+          5.886,
+          4.913,
+          4.101,
+          2.879,
+          0.901,
+          2.063
+        ],
+        "median_ms": 4.101,
+        "min_ms": 0.901,
+        "max_ms": 5.886,
+        "returned_rows": 84,
+        "result_sha256": "e3685b2a5e7a7eecbf29529bf5ee8bc7bc39f5fee29a28e73a461f0de5c4cab7",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.070"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.068"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.059"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.068"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.034"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.094"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.673"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 109.034,
+      "latency_reduction_pct": 99.083
+    },
+    {
+      "query_id": "08",
+      "label": "available-quote cost scenario",
+      "path": "/api/organizations/price-exposure",
+      "quote_scope": "available",
+      "before": {
+        "durations_ms": [
+          85.977,
+          82.231,
+          86.797,
+          80.392,
+          82.239,
+          79.145,
+          77.779
+        ],
+        "median_ms": 82.231,
+        "min_ms": 77.779,
+        "max_ms": 86.797,
+        "returned_rows": 84,
+        "result_sha256": "11d73d0c603697bdf6fa69950bac338ff432931e459f6a08e0de3c9b67bd1da8",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=84.884, total;dur=84.924"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=81.250, total;dur=81.291"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=81.193, total;dur=81.592"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=76.672, total;dur=76.722"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=81.001, total;dur=81.095"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=76.718, total;dur=76.764"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=76.668, total;dur=76.710"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          5.235,
+          0.796,
+          0.907,
+          0.891,
+          0.81,
+          1.503,
+          0.918
+        ],
+        "median_ms": 0.907,
+        "min_ms": 0.796,
+        "max_ms": 5.235,
+        "returned_rows": 84,
+        "result_sha256": "11d73d0c603697bdf6fa69950bac338ff432931e459f6a08e0de3c9b67bd1da8",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.056"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.035"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.035"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.074"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.031"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.033"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.035"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 90.663,
+      "latency_reduction_pct": 98.897
+    },
+    {
+      "query_id": "09",
+      "label": "available-quote mode comparison",
+      "path": "/api/organizations/spot-comparison",
+      "quote_scope": "available",
+      "before": {
+        "durations_ms": [
+          472.538,
+          454.044,
+          415.436,
+          421.64,
+          442.48,
+          305.908,
+          449.742
+        ],
+        "median_ms": 442.48,
+        "min_ms": 305.908,
+        "max_ms": 472.538,
+        "returned_rows": 84,
+        "result_sha256": "682f8771970702a6c71027617c0a7bf3af4b7e73db6d0463441839c742162281",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=469.687, total;dur=469.798"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=451.358, total;dur=451.447"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=412.965, total;dur=413.069"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=416.956, total;dur=417.018"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=435.758, total;dur=435.867"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=297.115, total;dur=300.353"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=445.028, total;dur=445.088"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          3.694,
+          3.758,
+          2.139,
+          0.928,
+          3.21,
+          2.258,
+          2.424
+        ],
+        "median_ms": 2.424,
+        "min_ms": 0.928,
+        "max_ms": 3.758,
+        "returned_rows": 84,
+        "result_sha256": "682f8771970702a6c71027617c0a7bf3af4b7e73db6d0463441839c742162281",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.108"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.044"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.043"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.033"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.037"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.031"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.034"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 182.541,
+      "latency_reduction_pct": 99.452
+    },
+    {
+      "query_id": "10",
+      "label": "available-quote budget scenario",
+      "path": "/api/budget-allocation?candidate_limit=500&limit=500",
+      "quote_scope": "available",
+      "before": {
+        "durations_ms": [
+          6.023,
+          4.193,
+          6.388,
+          5.35,
+          5.051,
+          7.161,
+          4.068
+        ],
+        "median_ms": 5.35,
+        "min_ms": 4.068,
+        "max_ms": 7.161,
+        "returned_rows": 0,
+        "result_sha256": "59abbca691993a0e960df1217519382a8165b4fbf49bbb2e59e8c6f9279a8fe4",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=3.575, total;dur=3.643"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=3.170, total;dur=3.216"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=3.111, total;dur=3.834"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=3.162, total;dur=3.212"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=2.844, total;dur=3.436"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=3.346, total;dur=4.691"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=3.472, total;dur=3.509"
+          }
+        ],
+        "selected_rows": 0,
+        "decisions": {}
+      },
+      "after": {
+        "durations_ms": [
+          0.65,
+          4.367,
+          2.715,
+          0.712,
+          1.966,
+          1.593,
+          0.548
+        ],
+        "median_ms": 1.593,
+        "min_ms": 0.548,
+        "max_ms": 4.367,
+        "returned_rows": 0,
+        "result_sha256": "59abbca691993a0e960df1217519382a8165b4fbf49bbb2e59e8c6f9279a8fe4",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.040"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.090"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.083"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.066"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.055"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.050"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.034"
+          }
+        ],
+        "selected_rows": 0,
+        "decisions": {}
+      },
+      "equivalent": true,
+      "speedup": 3.358,
+      "latency_reduction_pct": 70.224
+    },
+    {
+      "query_id": "07",
+      "label": "recorded-price coverage",
+      "path": "/api/organizations/market-coverage?quote_scope=recorded",
+      "quote_scope": "recorded",
+      "before": {
+        "durations_ms": [
+          445.056,
+          419.841,
+          285.881,
+          307.046,
+          364.881,
+          312.625,
+          370.239
+        ],
+        "median_ms": 364.881,
+        "min_ms": 285.881,
+        "max_ms": 445.056,
+        "returned_rows": 84,
+        "result_sha256": "237760d07406e4e1f78b3b66393b323e7e53b4e006849d94c31bc1c1b1ac5c29",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=441.185, total;dur=441.646"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=417.215, total;dur=417.291"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=282.417, total;dur=282.625"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=299.366, total;dur=299.443"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=362.086, total;dur=362.159"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=307.582, total;dur=307.666"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=366.709, total;dur=366.864"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          3.352,
+          1.074,
+          0.88,
+          1.152,
+          1.554,
+          3.197,
+          2.507
+        ],
+        "median_ms": 1.554,
+        "min_ms": 0.88,
+        "max_ms": 3.352,
+        "returned_rows": 84,
+        "result_sha256": "237760d07406e4e1f78b3b66393b323e7e53b4e006849d94c31bc1c1b1ac5c29",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.138"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.045"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.038"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.035"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.047"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.085"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.037"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 234.801,
+      "latency_reduction_pct": 99.574
+    },
+    {
+      "query_id": "08",
+      "label": "recorded-price cost scenario",
+      "path": "/api/organizations/price-exposure?quote_scope=recorded",
+      "quote_scope": "recorded",
+      "before": {
+        "durations_ms": [
+          1155.716,
+          1135.815,
+          1456.55,
+          1577.635,
+          1640.126,
+          1826.702,
+          1982.459
+        ],
+        "median_ms": 1577.635,
+        "min_ms": 1135.815,
+        "max_ms": 1982.459,
+        "returned_rows": 84,
+        "result_sha256": "87b508e026c4969b2e9dc4ff1f4d17af5862bbd82c1237d1d7337cf6c5ef9868",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1148.962, total;dur=1149.042"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1133.126, total;dur=1133.254"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1454.768, total;dur=1454.831"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1574.702, total;dur=1574.776"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1631.287, total;dur=1631.622"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1816.794, total;dur=1816.886"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1976.909, total;dur=1977.015"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          1.581,
+          0.908,
+          0.912,
+          1.487,
+          0.77,
+          0.693,
+          1.39
+        ],
+        "median_ms": 0.912,
+        "min_ms": 0.693,
+        "max_ms": 1.581,
+        "returned_rows": 84,
+        "result_sha256": "87b508e026c4969b2e9dc4ff1f4d17af5862bbd82c1237d1d7337cf6c5ef9868",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.064"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.036"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.035"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.068"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.035"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.035"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.041"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 1729.863,
+      "latency_reduction_pct": 99.942
+    },
+    {
+      "query_id": "09",
+      "label": "recorded-price mode comparison",
+      "path": "/api/organizations/spot-comparison?quote_scope=recorded",
+      "quote_scope": "recorded",
+      "before": {
+        "durations_ms": [
+          288.772,
+          501.185,
+          509.199,
+          292.348,
+          382.525,
+          991.929,
+          1037.914
+        ],
+        "median_ms": 501.185,
+        "min_ms": 288.772,
+        "max_ms": 1037.914,
+        "returned_rows": 84,
+        "result_sha256": "782336b3671eb47b85ab473880eef5ebe3813aa46c56cbc3f6a76d937d213843",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=286.219, total;dur=286.365"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=498.609, total;dur=498.776"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=507.234, total;dur=507.297"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=290.362, total;dur=290.427"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=379.964, total;dur=380.044"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=989.650, total;dur=989.720"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1031.112, total;dur=1031.238"
+          }
+        ]
+      },
+      "after": {
+        "durations_ms": [
+          2.576,
+          1.24,
+          1.062,
+          0.873,
+          1.767,
+          1.171,
+          1.852
+        ],
+        "median_ms": 1.24,
+        "min_ms": 0.873,
+        "max_ms": 2.576,
+        "returned_rows": 84,
+        "result_sha256": "782336b3671eb47b85ab473880eef5ebe3813aa46c56cbc3f6a76d937d213843",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.072"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.052"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.151"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.033"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.061"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.055"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.051"
+          }
+        ]
+      },
+      "equivalent": true,
+      "speedup": 404.181,
+      "latency_reduction_pct": 99.753
+    },
+    {
+      "query_id": "10",
+      "label": "recorded-price budget scenario (500 candidates)",
+      "path": "/api/budget-allocation?quote_scope=recorded&candidate_limit=500&limit=500",
+      "quote_scope": "recorded",
+      "before": {
+        "durations_ms": [
+          1209.254,
+          1228.497,
+          1978.598,
+          944.18,
+          888.107,
+          895.539,
+          930.402
+        ],
+        "median_ms": 944.18,
+        "min_ms": 888.107,
+        "max_ms": 1978.598,
+        "returned_rows": 500,
+        "result_sha256": "db902b643ce76d4527a359bf35fef3b7d1696745a8c9a1a474e13d93f65ed30f",
+        "headers": [
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1200.092, total;dur=1200.198"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1223.854, total;dur=1223.949"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=1975.491, total;dur=1975.622"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=940.925, total;dur=940.991"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=884.920, total;dur=884.998"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=890.298, total;dur=890.373"
+          },
+          {
+            "cache": "BYPASS",
+            "server_timing": "db;dur=925.836, total;dur=925.914"
+          }
+        ],
+        "selected_rows": 63,
+        "decisions": {
+          "selected": 63,
+          "total_budget": 434,
+          "organization_cap": 3
+        }
+      },
+      "after": {
+        "durations_ms": [
+          4.917,
+          3.994,
+          2.807,
+          2.635,
+          2.154,
+          2.716,
+          4.179
+        ],
+        "median_ms": 2.807,
+        "min_ms": 2.154,
+        "max_ms": 4.917,
+        "returned_rows": 500,
+        "result_sha256": "db902b643ce76d4527a359bf35fef3b7d1696745a8c9a1a474e13d93f65ed30f",
+        "headers": [
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.078"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.089"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.062"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.044"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.162"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.041"
+          },
+          {
+            "cache": "HIT",
+            "server_timing": "db;dur=0, total;dur=0.044"
+          }
+        ],
+        "selected_rows": 63,
+        "decisions": {
+          "selected": 63,
+          "total_budget": 434,
+          "organization_cap": 3
+        }
+      },
+      "equivalent": true,
+      "speedup": 336.366,
+      "latency_reduction_pct": 99.703
+    }
+  ],
+  "limitations": [
+    "The before column already includes the applied SQL/index optimizations.",
+    "Repeated identical requests measure a warmed response cache; changed filters, a restart or an expired TTL require SQL again.",
+    "Available mode restricts quotes to listings explicitly available in the latest stored capture, which still is not live stock.",
+    "Recorded mode uses the latest stored exact-hardware USD quote regardless of availability. It is a price scenario, not available capacity.",
+    "Localhost measurements exclude remote-hosting network delay and browser rendering. Native Windows/macOS timings are not measured here."
+  ],
+  "database": {
+    "version": "PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit"
+  },
+  "counts": {
+    "workload_jobs": 466867,
+    "rental_observations": 1335,
+    "captures": 2
+  },
+  "indexes": [
+    "computescope_workload_organization_cover_idx",
+    "computescope_workload_type_cover_idx"
+  ],
+  "history_offer": {
+    "offer_id": "2",
+    "observations": "2"
+  }
+}

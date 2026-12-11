@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-12-11T16:08:49.488Z",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "checks": [
+    {
+      "query": "01",
+      "status": 200,
+      "rows": 5,
+      "response_ms": 49.641,
+      "cache": "MISS"
+    },
+    {
+      "query": "02",
+      "status": 200,
+      "rows": 1,
+      "response_ms": 11.578,
+      "cache": "MISS"
+    },
+    {
+      "query": "03",
+      "status": 200,
+      "rows": 1,
+      "response_ms": 18.298,
+      "cache": "MISS"
+    },
+    {
+      "query": "04",
+      "status": 200,
+      "rows": 1,
+      "response_ms": 3.936,
+      "cache": "MISS"
+    },
+    {
+      "query": "05",
+      "status": 200,
+      "rows": 12,
+      "response_ms": 1083.5,
+      "cache": "MISS"
+    },
+    {
+      "query": "06",
+      "status": 200,
+      "rows": 84,
+      "response_ms": 396.471,
+      "cache": "MISS"
+    },
+    {
+      "query": "07",
+      "status": 200,
+      "rows": 84,
+      "response_ms": 330.287,
+      "cache": "MISS"
+    },
+    {
+      "query": "08",
+      "status": 200,
+      "rows": 84,
+      "response_ms": 108.752,
+      "cache": "MISS"
+    },
+    {
+      "query": "09",
+      "status": 200,
+      "rows": 84,
+      "response_ms": 386.789,
+      "cache": "MISS"
+    },
+    {
+      "query": "10",
+      "status": 200,
+      "rows": 0,
+      "response_ms": 13.342,
+      "cache": "MISS"
+    }
+  ],
+  "passed": true
+}

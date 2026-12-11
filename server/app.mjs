@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { createDatabase } from './database.mjs';
 import { getWorkloadSummary, getOrganizationDemand, getWorkloadMarketCoverage, getOrganizationPriceExposure } from './routes-workloads.mjs';
 import { getSpotComparison, getBudgetAllocation } from './routes-scenarios.mjs';
+import { serveWeb } from './web.mjs';
+import { createResponseCache } from './response-cache.mjs';
 
 const additionalRoutes = new Map([
   ['/api/workloads/summary', ['05', getWorkloadSummary]],
@@ -126,19 +128,22 @@ function send(response, status, body, headers = {}) {
   response.end(JSON.stringify(body));
 }
 
-export function createApiServer({ db, logger = console }) {
+export function createApiServer({ db, logger = console, cacheTtlMs = 0 }) {
+  const cache = createResponseCache({ ttlMs: cacheTtlMs });
   return createServer(async (request, response) => {
-    let headers = {};
+    const startedAt = performance.now();
+    let headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
     try {
       const url = new URL(request.url, 'http://localhost');
       const path = url.pathname;
+      if (await serveWeb(request, response, path)) return;
       const params = url.searchParams;
       const history = path.match(/^\/api\/offers\/([^/]+)\/history$/);
       if (!['/api/health', '/api/rentals', '/api/gpus', '/api/providers'].includes(path) && !history && !additionalRoutes.has(path)) {
         return send(response, 404, { error: { code: 'NOT_FOUND', message: 'This route does not exist.' } });
       }
       if (request.method !== 'GET') {
-        headers = { Allow: 'GET' };
+        headers = { ...headers, Allow: 'GET' };
         return send(response, 405, { error: { code: 'METHOD_NOT_ALLOWED', message: 'Use GET for this route.' } }, headers);
       }
       if (path === '/api/health') {
@@ -148,6 +153,15 @@ export function createApiServer({ db, logger = console }) {
       }
       const limit = pageNumber(params.get('limit'), 100, 1, 1000);
       const offset = pageNumber(params.get('offset'), 0, 0, 1000000);
+      const cacheKey = path + url.search;
+      const bypassCache = /(?:^|,)\s*no-cache\b/i.test(request.headers?.['cache-control'] ?? '');
+      const cached = bypassCache ? null : cache.get(cacheKey);
+      if (cached) {
+        return send(response, 200, cached.body, { ...headers, 'X-Cache': 'HIT',
+          'X-Cache-Age-Ms': String(cached.ageMs),
+          'Server-Timing': `db;dur=0, total;dur=${(performance.now() - startedAt).toFixed(3)}` });
+      }
+      const queryStartedAt = performance.now();
       let result, queryId;
       if (path === '/api/rentals') {
         result = await getRentals(db, params, limit, offset);
@@ -168,9 +182,14 @@ export function createApiServer({ db, logger = console }) {
         result = await getHistory(db, offerId, params, limit, offset);
         queryId = '04';
       }
-      send(response, 200, { data: result.rows, meta: {
+      const queryMs = performance.now() - queryStartedAt;
+      const body = { data: result.rows, meta: {
         query_id: queryId, returned_rows: result.rows.length, limit, offset,
-      } });
+      } };
+      cache.set(cacheKey, body);
+      send(response, 200, body, { ...headers,
+        'X-Cache': bypassCache || cacheTtlMs <= 0 ? 'BYPASS' : 'MISS',
+        'Server-Timing': `db;dur=${queryMs.toFixed(3)}, total;dur=${(performance.now() - startedAt).toFixed(3)}` });
     } catch (error) {
       let status = error.status ?? 500;
       let code = 'INVALID_PARAMETER', message = error.message;
@@ -196,12 +215,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const host = process.env.API_HOST ?? '127.0.0.1';
     db = createDatabase();
     await db.query('SELECT 1');
-    const server = createApiServer({ db });
+    const cacheTtlMs = Number(process.env.CACHE_TTL_MS ?? 30000);
+    if (!Number.isFinite(cacheTtlMs) || cacheTtlMs < 0 || cacheTtlMs > 300000) throw new Error('Invalid CACHE_TTL_MS.');
+    const server = createApiServer({ db, cacheTtlMs });
     await new Promise((resolve, reject) => {
       server.once('error', reject);
       server.listen(port, host, resolve);
     });
-    console.log('ComputeScope API listening on http://' + host + ':' + port);
+    console.log('ComputeScope is ready at http://' + host + ':' + port);
     const stop = () => server.close(() => db.end());
     process.once('SIGINT', stop);
     process.once('SIGTERM', stop);

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183e35">
+  <meta name="description" content="ComputeScope connects GPU rental snapshots with workload demand, coverage, and transparent cost scenarios.">
+  <title>ComputeScope · GPU intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183e35'/%3E%3Cpath d='M43 20H27a12 12 0 000 24h16M37 26h-9a6 6 0 000 12h9' fill='none' stroke='%23d4f39a' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#overview" aria-label="ComputeScope home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M24 7H14a9 9 0 0 0 0 18h10M21 12h-7a4 4 0 0 0 0 8h7"/></svg></span>
+      <span>Compute<span class="brand-light">Scope</span></span>
+    </a>
+    <div class="workspace-label"><span class="workspace-symbol">CS</span><div>GPU intelligence<small>Research workspace</small></div><span class="workspace-arrow">⌄</span></div>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="main-nav">
+      <a href="#overview" data-nav="overview"><span data-icon="overview"></span>Overview</a>
+      <a href="#rentals" data-nav="market"><span data-icon="market"></span>Rental market<span class="nav-count">04</span></a>
+      <a href="#workloads" data-nav="demand"><span data-icon="demand"></span>Workload demand<span class="nav-count">02</span></a>
+      <a href="#coverage" data-nav="coverage"><span data-icon="coverage"></span>Market coverage</a>
+      <a href="#exposure" data-nav="cost"><span data-icon="cost"></span>Cost analysis<span class="nav-count">02</span></a>
+      <a href="#budget" data-nav="budget"><span data-icon="budget"></span>Budget planner</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="source-note"><span class="tiny-label">BUILT ON REAL DATA</span><strong>Workloads meet the market.</strong><p>Alibaba workload traces + saved Lium rental observations.</p><button id="sources-button" class="text-button">View data notes <span aria-hidden="true">↗</span></button></div>
+      <a href="https://github.com/akashew32/ComputeScope" target="_blank" rel="noopener noreferrer" class="repo-link"><span data-icon="code"></span>Project repository<span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="menu-button" class="icon-button mobile-only" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+      <div class="breadcrumb">Workspace<span>/</span><strong id="breadcrumb-title">Overview</strong></div>
+      <div class="topbar-actions"><span id="health-status" class="health-status"><i></i>Connecting</span><button class="button button-quiet" id="demo-button"><span data-icon="play"></span>Demo guide</button><span class="avatar" aria-label="ComputeScope workspace">CS</span></div>
+    </header>
+    <main id="content" tabindex="-1">
+      <section class="page-heading"><div><div id="eyebrow" class="eyebrow">COMPUTE, IN PERSPECTIVE</div><h1 id="page-title">Understand your GPU footprint.</h1><p id="page-subtitle">A clear view of rental supply, workload demand, and the gap between them.</p></div><div class="heading-actions"><button id="query-info" class="button button-quiet" hidden><span data-icon="code"></span>Query details</button><button id="refresh-button" class="button button-light"><span data-icon="refresh"></span>Refresh</button></div></section>
+      <div id="tabs" class="tabs" role="navigation" aria-label="Feature views" hidden></div>
+      <div id="view" aria-live="polite" aria-busy="true"></div>
+      <footer class="page-footer"><span><span class="footer-dot"></span>ComputeScope · CIS 4500 / 5500</span><span id="capture-footer">Saved observations · no live stock guarantee</span></footer>
+    </main>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><div><span id="dialog-eyebrow" class="eyebrow">COMPUTESCOPE</span><h2 id="dialog-title">Details</h2></div><button id="dialog-close" class="icon-button" aria-label="Close dialog"><span data-icon="close"></span></button></div><div id="dialog-content"></div></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>

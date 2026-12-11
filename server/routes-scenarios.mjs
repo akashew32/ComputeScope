@@ -27,6 +27,14 @@ function checkParams(params, allowed) {
   }
 }
 
+// Recorded prices support a counterfactual cost scenario, never an assertion
+// that those GPUs could be rented. All other eligibility rules remain intact.
+function scopedQuotes(sql, params) {
+  const scope = params.get('quote_scope') ?? 'available';
+  if (!['available', 'recorded'].includes(scope)) badRequest('quote_scope must be available or recorded.');
+  return scope === 'recorded' ? sql.replace(/\n[ \t]+AND r\.available IS TRUE\b/, '') : sql;
+}
+
 function optionalId(value) {
   if (value === null) return null;
   if (!value.trim() || value.length > 100 || /[\u0000-\u001f\u007f]/.test(value)) {
@@ -44,17 +52,19 @@ function decimal(value, fallback, name) {
 }
 
 export async function getSpotComparison(db, params, limit, offset) {
-  checkParams(params, ['organization_id']);
+  checkParams(params, ['organization_id', 'quote_scope']);
   const organizationId = optionalId(params.get('organization_id'));
+  const sql = scopedQuotes(spotSql, params);
   return db.query(`
-    SELECT q.* FROM (${spotSql}) AS q
+    SELECT q.* FROM (${sql}) AS q
     WHERE ($1::text IS NULL OR q.organization_id = $1)
     ORDER BY q.spot_savings_scenario_usd DESC NULLS LAST, q.organization_id
     LIMIT $2 OFFSET $3`, [organizationId, limit, offset]);
 }
 
 export async function getBudgetAllocation(db, params, limit, offset) {
-  checkParams(params, ['budget_usd', 'organization_budget_fraction', 'candidate_limit']);
+  checkParams(params, ['budget_usd', 'organization_budget_fraction', 'candidate_limit', 'quote_scope']);
+  const sql = scopedQuotes(budgetSql, params);
   const budget = decimal(params.get('budget_usd'), '1000.00', 'budget_usd');
   const fraction = decimal(params.get('organization_budget_fraction'), '0.25', 'organization_budget_fraction');
   if (Number(fraction) > 1) badRequest('organization_budget_fraction must be between 0 and 1.');
@@ -65,7 +75,7 @@ export async function getBudgetAllocation(db, params, limit, offset) {
   }
   // Pagination happens after allocation, so it never changes earlier decisions.
   return db.query(`
-    SELECT q.* FROM (${budgetSql}) AS q
+    SELECT q.* FROM (${sql}) AS q
     ORDER BY q.position
     LIMIT $4 OFFSET $5`, [budget, fraction, Number(candidateLimit), limit, offset]);
 }

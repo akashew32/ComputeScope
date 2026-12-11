@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-11T16:17:37.101713+00:00",
+  "checks": [
+    "Overview renders actual 466,867 workload jobs",
+    "Q1 search filters and Q4 offer-history drilldown",
+    "gpus real API data rendered",
+    "providers real API data rendered",
+    "Q5 priority filter",
+    "Q6 exact organization filter",
+    "coverage available/recorded scopes, disclosure and data",
+    "exposure available/recorded scopes, disclosure and data",
+    "spot available/recorded scopes, disclosure and data",
+    "Q10 real recorded-price allocation, budget changes, pagination, SQL dialog, uncached query and CSV export",
+    "390px responsive overview, navigation and budget view; no page overflow"
+  ],
+  "errors": [],
+  "passed": true
+}

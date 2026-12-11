@@ -6,6 +6,7 @@ node_modules/
 .DS_Store
 .cache/
 *.log
+!performance/results/recorded-budget-original-timeout.log
 *.dump
 *.backup
 *.pem
