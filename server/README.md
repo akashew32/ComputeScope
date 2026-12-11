@@ -39,3 +39,13 @@ results can be empty or null.
 specification](../docs/api/teammate-1.md) documents request and response fields
 for Queries 01-04 and health. The full group specification should also include
 Queries 05-10.
+
+## Optimized queries
+
+The owner must first run `npm run db:optimize` with an owner connection in
+`DATABASE_URL`. This creates a workload summary and indexes and grants the
+existing guest SELECT access to the summary. Then start the API with the
+usual guest connection and `SQL_VARIANT=optimized npm start`.
+Run `npm run db:refresh` as the owner whenever workload jobs change.
+Rental prices and GPU mappings are read live. Without `SQL_VARIANT=optimized`,
+the API continues to use the original queries. [Benchmark details](../docs/performance/README.md).

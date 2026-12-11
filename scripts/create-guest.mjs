@@ -21,6 +21,8 @@ try {
       await client.query(`GRANT SELECT ON public.providers, public.gpu_models,
         public.rental_offers, public.rental_observations, public.workload_gpu_types,
         public.workload_jobs TO computescope_guest`);
+      const summary = await client.query("SELECT to_regclass('public.workload_demand_summary') AS relation");
+      if (summary.rows[0].relation) await client.query('GRANT SELECT ON public.workload_demand_summary TO computescope_guest');
       await client.query('COMMIT');
     } catch (error) { await client.query('ROLLBACK'); throw error; }
   });

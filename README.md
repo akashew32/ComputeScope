@@ -23,6 +23,15 @@ Run `db:setup` only for a new empty database. The workload importer downloads an
 
 For local PostgreSQL setup, see [the data guide](docs/data/README.md). For a new live rental capture, run `npm run capture:lium`, then pass its printed JSON path to `npm run ingest:lium -- PATH`.
 
+## Query performance
+
+Queries 07-10 have optional optimized versions in `sql_queries/optimized/`.
+An owner runs `npm run db:optimize` after importing the data, then the API can
+use them with `SQL_VARIANT=optimized npm start`. Run `npm run db:refresh`
+after changing workload jobs. The original queries remain the default.
+See [the measurements and reproduction steps](docs/performance/README.md)
+for before/after timings, execution plans and the current data limitations.
+
 ## Guest access
 
 Add a new `GUEST_PASSWORD` of at least 16 characters to the private `.env`, then run:
