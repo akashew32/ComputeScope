@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-11T18:32:57.170Z",
+  "method": "Independent Node importer versus generated SQL in isolated local schemas",
+  "checks": [
+    {
+      "case": "All 2077 normalized observations, identities, revisions, microseconds, prices and availability match Node importer exactly",
+      "sha256": "0a0629c9a6c7229161d1581329812ac5ed41deef46b0f0d230b4d09ec0e652f1",
+      "passed": true
+    },
+    {
+      "case": "Replay is idempotent across all revisions",
+      "passed": true
+    },
+    {
+      "case": "Conflicting replay is rejected without changing other rows",
+      "passed": true
+    },
+    {
+      "case": "Isolated workload sentinel and public workload count remain unchanged",
+      "public_workload_jobs": 466867,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

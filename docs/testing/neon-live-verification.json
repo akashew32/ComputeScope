@@ -1,0 +1,33 @@
+{
+  "verified_at": "2026-12-11T18:35:50.633Z",
+  "environment": "Existing Neon production database",
+  "project": "still-glade-45231939",
+  "branch": "br-quiet-lab-bbp7yrrl",
+  "database": "neondb",
+  "source_url": "https://console.neon.tech/app/projects/still-glade-45231939/branches/br-quiet-lab-bbp7yrrl/sql-editor?database=neondb",
+  "import": {
+    "statement_sha256": "2cf0648e4d600f329ba9774cb23e0f3d48f626724de11e84740da85846821378",
+    "inserted_observations": 1484,
+    "identical_replays": 0,
+    "new_offer_revisions": 446,
+    "notice": "Statement executed successfully"
+  },
+  "method": "Actual application Q7 and optimized Q10 executed read-only in the signed-in Neon SQL editor; available scope; $1000 budget; 25% organization cap; 500 candidates.",
+  "results": [
+    {
+      "database_name": "neondb",
+      "workload_jobs": 466867,
+      "rental_observations": 2077,
+      "rental_captures": 3,
+      "q7_matched_jobs": 169020,
+      "q7_matched_organizations": 39,
+      "q10_decisions": 500,
+      "q10_selected_jobs": 69,
+      "q10_total_budget_skips": 427,
+      "q10_organization_cap_skips": 4,
+      "q10_spent_usd": 1000,
+      "revisions_with_history": 734,
+      "revisions_with_price_changes": 150
+    }
+  ]
+}
