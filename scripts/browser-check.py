@@ -47,7 +47,7 @@ with sync_playwright() as p:
     assert all('A100' in text for text in page.locator('#results tbody tr td:first-child').all_text_contents())
     page.screenshot(path=str(OUT / 'rentals-desktop.png'), full_page=True)
     page.locator('.history-link').first.click()
-    ready()
+    nav('history')
     assert page.locator('#results tbody tr').count() > 0
     report['checks'].append('Q1 search filters and Q4 offer-history drilldown')
     for name in ['gpus', 'providers']:
@@ -104,14 +104,14 @@ with sync_playwright() as p:
     page.set_viewport_size({'width': 390, 'height': 844})
     nav('overview')
     ready()
-    page.wait_for_function('document.querySelector("#sidebar").getBoundingClientRect().right <= 0')
+    page.wait_for_function('()=>document.querySelector("#sidebar").getBoundingClientRect().right <= 0')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'Mobile page overflows'
     page.screenshot(path=str(OUT / 'overview-mobile.png'), full_page=True)
     page.locator('#menu-button').click()
     assert page.locator('#sidebar').evaluate("e=>e.classList.contains('open')")
     page.locator('.main-nav a[href="#budget"]').click()
-    ready()
-    page.wait_for_function('document.querySelector("#sidebar").getBoundingClientRect().right <= 0')
+    nav('budget')
+    page.wait_for_function('()=>document.querySelector("#sidebar").getBoundingClientRect().right <= 0')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'Mobile budget page overflows'
     page.screenshot(path=str(OUT / 'budget-mobile.png'), full_page=True)
     report['checks'].append('390px responsive overview, navigation and budget view; no page overflow')

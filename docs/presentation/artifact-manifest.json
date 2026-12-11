@@ -1,0 +1,27 @@
+[
+  {
+    "file": "ComputeScope-Live-Presentation.pptx",
+    "bytes": 237822,
+    "sha256": "03dc587f9d4c8a9e8729480381e55f8af3426c9c5536406fe989f90e8645b8bf"
+  },
+  {
+    "file": "ComputeScope-Live-Presentation.pdf",
+    "bytes": 394731,
+    "sha256": "97dd0d2753ebca09f908bcf6c5ce0fef03b4598f1b4c520566be85a71c39715f"
+  },
+  {
+    "file": "ComputeScope-Final-Report-Draft.pdf",
+    "bytes": 49405,
+    "sha256": "f839fe09b4f662fdff99174886cd7dba8ae4a899bcd44d3c0cf3e2448f8824ee"
+  },
+  {
+    "file": "ComputeScope-Demo-Script.pdf",
+    "bytes": 5554,
+    "sha256": "8f38b016899b18f7fdaf4cad9138c8bf2288e88a95174ae07ecbd6a0ab8127c1"
+  },
+  {
+    "file": "performance-recording.html",
+    "bytes": 5450,
+    "sha256": "e3daffc648af5c58511cd5acb5e3ac3abf2fc0b613c40d6eeb4e9daf4f7659b9"
+  }
+]

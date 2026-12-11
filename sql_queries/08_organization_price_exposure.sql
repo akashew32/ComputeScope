@@ -27,7 +27,7 @@ WITH latest_captures AS (
           WHERE x.source_name = o.source_name AND x.source_offer_id = o.source_offer_id
       )
     GROUP BY o.gpu_model_id
-), job_scenarios AS (
+), job_scenarios AS NOT MATERIALIZED (
     SELECT j.job_id, j.organization_id,
            j.gpu_request * j.duration_seconds / 3600.0 * r.lowest_rate AS lowest_cost,
            j.gpu_request * j.duration_seconds / 3600.0 * r.median_rate AS median_quote_cost,

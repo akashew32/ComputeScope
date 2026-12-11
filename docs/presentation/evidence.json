@@ -1,0 +1,34 @@
+{
+  "performance": [
+    {
+      "query": "Q07",
+      "before_ms": 439.974,
+      "after_ms": 291.562,
+      "change": "1.51\u00d7",
+      "scope": "Available"
+    },
+    {
+      "query": "Q08",
+      "before_ms": 935.202,
+      "after_ms": 70.21,
+      "change": "13.32\u00d7",
+      "scope": "Available"
+    },
+    {
+      "query": "Q09",
+      "before_ms": 387.867,
+      "after_ms": 300.929,
+      "change": "1.29\u00d7",
+      "scope": "Available"
+    },
+    {
+      "query": "Q10",
+      "scope": "Recorded (500)",
+      "before_ms": 30000,
+      "after_ms": 943.324,
+      "change": ">31.80\u00d7",
+      "timeout": true
+    }
+  ],
+  "method": "Q7\u2013Q9: 7 runs after warmup. Q10 baseline timed out at 30s; 943.324ms is the completed optimized median. Same inputs within each pair."
+}

@@ -45,7 +45,7 @@ WITH RECURSIVE params AS (
            ROW_NUMBER() OVER (ORDER BY organization_position, organization_id, job_id)
                AS position
     FROM organization_queues q
-), candidates AS (
+), candidates AS MATERIALIZED (
     SELECT c.*
     FROM ordered_candidates c
     CROSS JOIN params p
