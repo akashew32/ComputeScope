@@ -1,9 +1,4 @@
-import { readFileSync } from 'node:fs';
-
-// Reuse the original milestone queries, filtering their output after aggregation.
-function loadSql(file) {
-  return readFileSync(new URL('../sql_queries/' + file, import.meta.url), 'utf8').trim().replace(/;$/, '');
-}
+import { loadSql } from './load-sql.mjs';
 const workloadSql = loadSql('05_workload_summary.sql');
 const demandSql = loadSql('06_organization_demand.sql');
 const coverageSql = loadSql('07_workload_market_coverage.sql');

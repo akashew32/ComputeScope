@@ -1,8 +1,4 @@
-import { readFileSync } from 'node:fs';
-
-function loadSql(file) {
-  return readFileSync(new URL('../sql_queries/' + file, import.meta.url), 'utf8').trim().replace(/;$/, '');
-}
+import { loadSql } from './load-sql.mjs';
 
 const spotSql = loadSql('09_spot_on_demand_comparison.sql');
 const originalBudgetSql = loadSql('10_budget_allocation_scenario.sql');

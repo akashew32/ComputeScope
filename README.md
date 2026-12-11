@@ -65,6 +65,20 @@ Run `db:setup` only for a new empty database. The workload importer downloads an
 
 For local PostgreSQL setup, see [the data guide](docs/data/README.md). For a new live rental capture, run `npm run capture:lium`, then pass its printed JSON path to `npm run ingest:lium -- PATH`.
 
+## Query performance
+
+Queries 07-10 have optional optimized versions in `sql_queries/optimized/`.
+An owner runs `npm run db:optimize-summary` after importing the data, then the API can
+use them by setting `SQL_VARIANT=optimized` in the ignored `.env` and running
+`npm start`. Run `npm run db:refresh` after changing workload jobs. The default
+`baseline` setting selects the root SQL files, which already include the demo's
+Q8/Q10 fixes; it needs no materialized-view setup. `npm run db:optimize` separately
+installs the covering indexes used by the frontend branch's benchmark workflow.
+See [the measurements and reproduction steps](docs/performance/README.md)
+for the team's historical one-capture timings and execution plans. The separate
+[demo performance evidence](docs/performance.md) uses the earlier two-capture
+fixture. Neither set is a new benchmark of the three-capture hosted database.
+
 ## Guest access
 
 Add a new `GUEST_PASSWORD` of at least 16 characters to the private `.env`, then run:

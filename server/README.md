@@ -39,3 +39,15 @@ results can be empty or null.
 specification](../docs/api/teammate-1.md) documents request and response fields
 for Queries 01-04 and health. The full group specification should also include
 Queries 05-10.
+
+## Optimized queries
+
+The owner must first run `npm run db:optimize-summary` with an owner connection in
+`DATABASE_URL`. This creates a workload summary and indexes and grants the
+existing guest SELECT access to the summary. Then start the API with the
+usual guest connection, set `SQL_VARIANT=optimized` in the ignored `.env`, and run
+`npm start` (the same setup works in Windows PowerShell and macOS Terminal).
+Run `npm run db:refresh` as the owner whenever workload jobs change.
+Rental prices and GPU mappings are read live. Without `SQL_VARIANT=optimized`,
+the API uses the root SQL, including the later Q8/Q10 fixes. The default does not
+depend on the materialized view. [Benchmark details](../docs/performance/README.md).
