@@ -11,3 +11,12 @@ node_modules/
 *.backup
 *.pem
 *.key
+
+# Demo recording and narration are shared separately
+docs/demo/
+scripts/record-demo.py
+docs/testing/current-demo-video.json
+output/demo/
+*.mp4
+*.webm
+ComputeScope-Demo*-Script.*

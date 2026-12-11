@@ -37,8 +37,7 @@ verified results, real history examples and the remaining spot-scenario caveat.
 Recorded-price mode is an explicit cost scenario that can include unavailable
 quotes; available-only matching remains the default. See the
 [quote-scope API notes](docs/api/quote-scope.md),
-[measured performance evidence](docs/performance.md), and
-[demo narration script](docs/demo/RECORDING_SCRIPT.md).
+[measured performance evidence](docs/performance.md).
 
 ---
 

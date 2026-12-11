@@ -12,7 +12,7 @@ The course guidelines require slides and a working application for the live pres
 - **RUBRIC_CHECKLIST.md**: course requirements, verified evidence, and remaining gaps.
 - **evidence.json** and **artifact-manifest.json**: displayed SQL timing values and hashes of the generated artifacts.
 
-The narrated video guide and its printable PDF are in `../demo/`. Open `../demo/performance-recording.html` during the optimization segment.
+The demo video and narration script are shared separately by the team.
 
 ## What the measurements mean
 
