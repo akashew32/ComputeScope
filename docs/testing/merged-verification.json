@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-11T18:51:46.555256+00:00",
+  "code_commit": "890dc1018071690941b5b346ed51152329d6a828",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "tests": 51,
+  "passed": 51,
+  "failed": 0,
+  "skipped": 0,
+  "database": "Isolated local PostgreSQL schemas, with the full pinned workload CSV integration enabled",
+  "included_upstream": "5e71e2a",
+  "api_smoke": "All ten routes plus web serving, request validation, cache hit and bypass passed",
+  "native_windows_macos": "Not executed here; platform CI is included and awaits publication"
+}

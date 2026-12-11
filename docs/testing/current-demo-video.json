@@ -1,0 +1,105 @@
+{
+  "recorded_at": "2026-12-11T18:49:16.375378+00:00",
+  "target_duration_seconds": 220,
+  "fast_check": false,
+  "audio": "none; add a group member narration before submission",
+  "timeline": [
+    {
+      "seconds": 2.131,
+      "view": "overview"
+    },
+    {
+      "seconds": 18.144,
+      "view": "rentals"
+    },
+    {
+      "seconds": 25.107,
+      "view": "A100 saved-available rental offers"
+    },
+    {
+      "seconds": 32.078,
+      "view": "history"
+    },
+    {
+      "seconds": 48.12,
+      "view": "gpus"
+    },
+    {
+      "seconds": 58.147,
+      "view": "providers"
+    },
+    {
+      "seconds": 69.364,
+      "view": "workloads"
+    },
+    {
+      "seconds": 84.616,
+      "view": "organizations"
+    },
+    {
+      "seconds": 99.703,
+      "view": "coverage"
+    },
+    {
+      "seconds": 118.904,
+      "view": "exposure"
+    },
+    {
+      "seconds": 135.833,
+      "view": "spot"
+    },
+    {
+      "seconds": 141.771,
+      "view": "Q9 explicitly labeled recorded-price comparison"
+    },
+    {
+      "seconds": 156.454,
+      "view": "budget"
+    },
+    {
+      "seconds": 158.054,
+      "view": "500 available-price budget decisions; 69 selected"
+    },
+    {
+      "seconds": 179.027,
+      "view": "budget changed to $500 with 20% organization cap"
+    },
+    {
+      "seconds": 192.254,
+      "view": "earlier controlled two-capture performance evidence"
+    },
+    {
+      "seconds": 213.974,
+      "view": "overview close"
+    }
+  ],
+  "source": "Actual local ComputeScope UI with the same three public captures verified in the existing Neon database.",
+  "fixture": {
+    "workload_jobs": 466867,
+    "rental_observations": 2077,
+    "rental_captures": 3,
+    "q7_available_matched_jobs": 169020,
+    "q10_available_candidates": 500,
+    "q10_available_selected": 69
+  },
+  "performance_note": "The separate performance card uses the earlier frozen 1,335-observation, two-capture fixture. These are not new Neon measurements.",
+  "page_errors": [],
+  "export": {
+    "filename": "ComputeScope-Demo-Updated-Silent.mp4",
+    "duration_seconds": 219.68,
+    "bytes": 6222628,
+    "sha256": "affd01f9c6003200d8aa68d70de37cadeb4a43ef099176b200a2331d7c5ae11d",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "color_range": "tv",
+        "color_space": "bt709"
+      }
+    ],
+    "visual_check": "Decoded MP4 frames checked at budget and performance sections; full-range source converted to limited-range BT.709 for correct playback colors."
+  }
+}
