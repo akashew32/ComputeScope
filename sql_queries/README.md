@@ -12,3 +12,19 @@
 | `08_organization_price_exposure.sql` | Estimates each organization's cost under the lowest, median and highest matching quote, treating GPU requests as whole-job demand. These are scenraios using saved prices rather than historical bills, and the results also show unpriced jobs and spending concetration. |
 | `09_spot_on_demand_comparison.sql` | Compares spot and on-demand costs for the same matched jobs, using whole-job GPU requests and the latest saved quotes. It reports possible savngs and gaps in mode coverage; these are cost comparisons, not a promise that either option is availabe in the required quantity. |
 | `10_budget_allocation_scenario.sql` | Builds a job shortlist under a shared budget and a seperate spending cap for each organization, using estimated costs from whole-job GPU requests. Organizations take turns, skipped jobs use no budget, and this is a greedy cost scenario rather than an optimal scheduluer or a GPU reservation. |
+
+
+
+| Query | Before (ms) | After (ms) |
+| --- | ---: | ---: |
+| 7 — Workload market coverage | 68.457 | 0.506 |
+| 8 — Organization price exposure | 373.294 | 0.405 |
+| 9 — Spot/on-demand comparison | 71.976 | 0.457 |
+| 10 — Budget allocation | 336.647 | 0.361 |
+
+Times are median database execution times from five warm-cache runs
+on a local PostgreSQL copy of the same data. Network and API response
+times are excluded.
+
+Refreshing the workload summary and running ANALYZE took 152.128 ms,
+measured separately from the query times.
