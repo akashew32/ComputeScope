@@ -70,6 +70,9 @@ with sync_playwright() as p:
     for name in ['coverage', 'exposure', 'spot']:
         nav(name)
         assert page.locator('#results tbody tr').count() > 0
+        if name == 'coverage':
+            assert '169,020' in page.locator('#feature-summary').inner_text(), 'Default coverage page must show actual matched jobs, not only the first unmatched organizations'
+            page.screenshot(path=str(OUT / 'coverage-available-desktop.png'), full_page=True)
         page.locator('#field-quote_scope').select_option('recorded')
         submit()
         assert 'Uses recorded prices regardless of availability' in page.locator('#view').inner_text()
@@ -79,9 +82,10 @@ with sync_playwright() as p:
             page.screenshot(path=str(OUT / 'exposure-recorded-desktop.png'), full_page=True)
         report['checks'].append(name + ' available/recorded scopes, disclosure and data')
     nav('budget')
-    assert page.locator('.empty-state').count() == 1
-    page.locator('#explore-recorded').click()
-    ready()
+    assert page.locator('#results tbody tr').count() > 0, 'Fresh available quotes must produce real budget candidates'
+    assert 'Selected' in '\n'.join(page.locator('#results tbody tr td:nth-child(6)').all_text_contents()), 'Available scope must select jobs under the default budget'
+    page.locator('#field-quote_scope').select_option('recorded')
+    submit()
     assert page.locator('#results tbody tr').count() > 0
     page.screenshot(path=str(OUT / 'budget-recorded-desktop.png'), full_page=True)
     page.locator('#next-page').click()
@@ -100,7 +104,7 @@ with sync_playwright() as p:
     page.locator('#field-budget_usd').fill('0')
     submit()
     assert 'Selected' not in '\n'.join(page.locator('#results tbody tr td:nth-child(6)').all_text_contents())
-    report['checks'].append('Q10 real recorded-price allocation, budget changes, pagination, SQL dialog, uncached query and CSV export')
+    report['checks'].append('Q10 real available and recorded-price allocations, budget changes, pagination, SQL dialog, uncached query and CSV export')
     page.set_viewport_size({'width': 390, 'height': 844})
     nav('overview')
     ready()

@@ -8,6 +8,8 @@
     "start": "node --env-file-if-exists=.env server/app.mjs",
     "test": "node scripts/run-tests.mjs",
     "demo:setup": "node scripts/demo-setup.mjs",
+    "demo:update-rentals": "node --env-file-if-exists=.env scripts/update-demo-rentals.mjs",
+    "demo:diagnose-rentals": "node --env-file-if-exists=.env scripts/diagnose-rental-matches.mjs",
     "doctor": "node --env-file-if-exists=.env scripts/doctor.mjs",
     "smoke": "node --env-file-if-exists=.env scripts/smoke.mjs",
     "db:optimize": "node --env-file-if-exists=.env scripts/apply-optimizations.mjs",

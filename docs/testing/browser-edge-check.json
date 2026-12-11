@@ -1,0 +1,110 @@
+{
+  "checked_at": "2026-12-11T17:55:50.892608+00:00",
+  "checks": [
+    {
+      "case": "rentals empty result",
+      "source": "real API and nonexistent UI filter",
+      "passed": true
+    },
+    {
+      "case": "gpus empty result",
+      "source": "real API and nonexistent UI filter",
+      "passed": true
+    },
+    {
+      "case": "providers empty result",
+      "source": "real API and nonexistent UI filter",
+      "passed": true
+    },
+    {
+      "case": "history empty result",
+      "source": "real API and nonexistent UI filter",
+      "passed": true
+    },
+    {
+      "case": "workloads empty result",
+      "source": "real API and nonexistent UI filter",
+      "passed": true
+    },
+    {
+      "case": "organizations empty result",
+      "source": "real API and nonexistent UI filter",
+      "passed": true
+    },
+    {
+      "case": "coverage empty result",
+      "source": "real API and nonexistent UI filter",
+      "passed": true
+    },
+    {
+      "case": "exposure empty result",
+      "source": "real API and nonexistent UI filter",
+      "passed": true
+    },
+    {
+      "case": "spot empty result",
+      "source": "real API and nonexistent UI filter",
+      "passed": true
+    },
+    {
+      "case": "history has multiple real timestamps and plotted points",
+      "offer_id": "2",
+      "observations_shown": 3,
+      "passed": true
+    },
+    {
+      "case": "reversed history dates blocked before request",
+      "passed": true
+    },
+    {
+      "case": "negative budget, out-of-range organization cap, zero/fractional candidate limits rejected in the UI",
+      "passed": true
+    },
+    {
+      "case": "real API 400 explained in UI; input preserved; correcting input recovers available allocation",
+      "passed": true
+    },
+    {
+      "case": "budget no-candidate state",
+      "source": "test-only read-only SQL WHERE FALSE wrapper; no fabricated rows or stored changes",
+      "passed": true
+    },
+    {
+      "case": "real PostgreSQL ECONNREFUSED becomes UI 503, clears old results, preserves filters, and recovers through Try again",
+      "passed": true
+    },
+    {
+      "case": "real read-only PostgreSQL statement timeout becomes UI 504 and retry recovers",
+      "passed": true
+    },
+    {
+      "case": "Playwright-injected transport failure gives actionable UI error and retry recovers",
+      "passed": true
+    },
+    {
+      "case": "rapid navigation cancels a slow request and does not overwrite the newest view",
+      "passed": true
+    },
+    {
+      "case": "available spot comparison explains missing modes; recorded-price action returns actual comparisons with scope disclosure",
+      "available_comparable_jobs_on_page": 0,
+      "recorded_comparable_jobs_on_page": 9789,
+      "rows_on_page": 25,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "method": "Production web assets and API routes; real PostgreSQL data. Fault injection is isolated to this ephemeral test process; no application data writes.",
+  "history_offer": {
+    "offer_id": "2",
+    "observations": "3"
+  },
+  "observed_database_error_codes": [
+    "ECONNREFUSED",
+    "ECONNREFUSED",
+    "57014",
+    "57014"
+  ],
+  "duration_seconds": 21.467
+}

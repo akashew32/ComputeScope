@@ -19,6 +19,15 @@ The automatic local setup requires Node.js 24 and a running Docker Desktop.
 For an existing team database, set `DATABASE_URL` in `.env` and use `npm run
 doctor` followed by `npm start`. Open **http://127.0.0.1:3000**.
 
+**Frontend and rental-match update:** the three packaged real captures contain
+2,077 observations. The December 11, 12:50 p.m. Eastern capture includes an
+explicitly available exact A100 SXM4 80GB quote, so default Q7 matching and Q10
+budget selection now have results. To add these captures to an existing team
+database, use its authorized owner connection in `.env`, then run
+`npm run demo:update-rentals`. This does not recreate the schema or change the
+workload data. See the [items 1–2 handoff](docs/rental-match-resolution.md) for
+verified results, real history examples and the remaining spot-scenario caveat.
+
 Recorded-price mode is an explicit cost scenario that can include unavailable
 quotes; available-only matching remains the default. See the
 [quote-scope API notes](docs/api/quote-scope.md),
@@ -42,11 +51,11 @@ Use a separate database with this project's six-table schema. Run these commands
 ```sh
 npm run db:setup
 npm run ingest:workloads
-npm run ingest:lium -- datasets/lium-2026-11-12.json.gz
+npm run demo:update-rentals
 npm run data:profile
 ```
 
-Run `db:setup` only for a new empty database. The workload importer downloads and verifies the pinned Alibaba CSV used in the original project: **466,867 jobs**. The compressed Lium file contains **593 real observations** captured on November 12, 2026; its sidecar preserves the original timestamp and checksum. Repeating either import does not add duplicates.
+Run `db:setup` only for a new empty database. The workload importer downloads and verifies the pinned Alibaba CSV used in the original project: **466,867 jobs**. The compressed Lium files contain **2,077 real observations** across three captures on November 12 and December 11, 2026; sidecars preserve their original timestamps and checksums. Repeating these imports does not add duplicates.
 
 For local PostgreSQL setup, see [the data guide](docs/data/README.md). For a new live rental capture, run `npm run capture:lium`, then pass its printed JSON path to `npm run ingest:lium -- PATH`.
 

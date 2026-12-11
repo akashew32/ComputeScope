@@ -23,7 +23,7 @@ terminal open during the presentation. Press Ctrl+C in that terminal to stop it.
 
 `demo:setup` creates a local `.env` with a generated database password, starts
 PostgreSQL 17 on port **5437**, imports the pinned 466,867-job workload CSV and
-both committed rental snapshots, and creates the analytical indexes. It does
+all three committed rental snapshots, and creates the analytical indexes. It does
 not erase an existing database. Imports are idempotent. The initial run needs
 internet access for the Docker image and approximately 23 MB workload CSV;
 subsequent runs reuse the verified CSV. The compressed rental captures are
@@ -82,6 +82,14 @@ imports and index creation are separate owner-account operations. Do not run
 `db:setup` over an existing populated database. `demo:setup` deliberately refuses
 to seed a configured remote database.
 
+To resolve the old 593-observation / one-capture state, use an authorized
+database-owner connection in `.env` and run `npm run demo:update-rentals`.
+It verifies and imports the three packaged captures without recreating the
+schema or modifying workload rows. Run `npm run demo:diagnose-rentals` to check
+the exact matches, allocations and history in that database, then restart the
+app. An existing read-only guest account can run diagnostics but cannot import.
+See `docs/rental-match-resolution.md` for the precise data and expected results.
+
 ## Verify before the presentation
 
 ```text
@@ -109,11 +117,16 @@ Optional browser testing (Python and Playwright required):
 python -m pip install playwright
 python -m playwright install chromium
 python scripts/browser-check.py
+python scripts/browser-edge-check.py
 ```
 
 On macOS, use `python3` if that is the Python command installed. The browser
 check navigates every view, changes filters and budgets, downloads CSV, and
 checks a 390-pixel mobile layout. It uses the app already running on port 3000.
+The edge check starts a separate local test server against the same database.
+It exercises invalid inputs, real empty results, a refused database connection,
+a read-only query timeout and recovery through the actual interface. Its fault
+injection is isolated to that test process and does not change application data.
 
 ## A reliable demo route
 
@@ -126,14 +139,16 @@ checks a 390-pixel mobile layout. It uses the app already running on port 3000.
    Switch Quotes to use to **Recorded prices (cost scenario)** to explore actual
    recorded prices regardless of the saved availability flag. The page labels
    this assumption; these calculations do not establish rentable capacity.
-6. **Budget planner:** select recorded prices, adjust the budget and organization
-   share cap, and show selected/skipped decisions. This is a cost-only greedy
-   scenario, not a scheduler or reservation.
+6. **Budget planner:** start with available offers, adjust the budget and
+   organization share cap, and show selected/skipped decisions. With the latest
+   packaged capture, $1,000 / 25% / 500 candidates selects 69 jobs. This is a
+   cost-only greedy scenario, not a scheduler or reservation. Recorded prices
+   remain an explicit alternative for comparing assumptions.
 7. **Query details:** explain the SQL and request timing. Use Run uncached, then
    repeat the same request to demonstrate the short-lived server cache.
 
-The source files preserve two real Lium capture times (November 12 and
-December 11, 2026). There is one reviewed exact workload-to-market GPU identity.
+The source files preserve three real Lium capture times (November 12 and
+two observations on December 11, 2026). There is one reviewed exact workload-to-market GPU identity.
 Do not describe all rental labels as exact matches or saved quotes as live stock.
 
 ## Troubleshooting

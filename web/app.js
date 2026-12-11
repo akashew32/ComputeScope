@@ -69,22 +69,40 @@ let toastTimeout;
 function toast(message) { $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(toastTimeout); toastTimeout = setTimeout(() => { $('#toast').hidden = true; }, 3500); }
 function showDialog(title, content, eyebrow = 'COMPUTESCOPE') { $('#dialog-title').textContent = title; $('#dialog-content').innerHTML = content; $('#dialog-eyebrow').textContent = eyebrow; $('#detail-dialog').showModal(); }
 function loading(label = 'Querying your data…') { return `<div class="loading-area"><span class="spinner" aria-hidden="true"></span><span>${escape(label)}</span></div>`; }
-function errorMarkup(error) { return `<div class="panel"><div class="empty-state error-state"><div class="empty-icon">${icon('alert')}</div><h3>${error.status === 503 ? 'The database is unavailable.' : 'We couldn’t load this view.'}</h3><p>${escape(error.message)} ${error.status === 503 ? 'Check the local server’s database connection, then try again.' : 'The request did not return usable data. Your filters are preserved.'}</p><button class="button button-primary" id="retry-button">${icon('refresh')}Try again</button></div></div>`; }
+function errorMarkup(error) {
+  const invalid = error.status === 400;
+  const title = invalid ? 'Check the filter values.' : error.status === 503 ? 'The database is unavailable.' : error.status === 504 ? 'That query took too long.' : error.code === 'NETWORK_ERROR' ? 'The server could not be reached.' : 'We couldn’t load this view.';
+  const hint = invalid ? 'Update the fields above, then apply them again. Your entries are preserved.' : error.status === 503 ? 'Check the local server’s database connection, then try again. Your filters are preserved.' : error.status === 504 ? 'Narrow the filters or consider fewer budget candidates, then try again. Your filters are preserved.' : error.code === 'NETWORK_ERROR' ? 'Make sure ComputeScope is running, then try again. Your filters are preserved.' : 'The request did not return usable data. Your filters are preserved.';
+  return `<div class="panel"><div class="empty-state error-state" role="alert"><div class="empty-icon">${icon('alert')}</div><h3>${title}</h3><p>${escape(error.message)} ${hint}</p><button class="button button-primary" id="${invalid?'review-filters':'retry-button'}">${icon(invalid?'search':'refresh')}${invalid?'Review filters':'Try again'}</button></div></div>`;
+}
+function setHealth(connected) {
+  const status = $('#health-status');
+  status.className = `health-status ${connected?'ok':'failed'}`;
+  status.innerHTML = `<i></i>${connected?'Database connected':'Connection unavailable'}`;
+}
 async function api(path, params = {}, {force = false, signal} = {}) {
   const url = new URL(path, location.origin);
   Object.entries(params).forEach(([key,value]) => { if(value !== '' && value !== null && value !== undefined) url.searchParams.set(key,String(value)); });
   const started = performance.now();
-  const response = await fetch(url, {signal, headers:force ? {'Cache-Control':'no-cache'} : {}});
+  let response;
+  try { response = await fetch(url, {signal, headers:force ? {'Cache-Control':'no-cache'} : {}}); }
+  catch(error) {
+    if(error.name === 'AbortError') throw error;
+    setHealth(false);
+    throw Object.assign(new Error('The local API connection failed.'), {code:'NETWORK_ERROR'});
+  }
   let body;
   try { body = await response.json(); } catch { throw Object.assign(new Error('The API returned an unexpected response. Start ComputeScope with npm start and open its local URL.'), {status:response.status}); }
-  if (!response.ok) throw Object.assign(new Error(body.error?.message ?? `Request failed (${response.status}).`), {status:response.status});
+  if (!response.ok) {
+    if(response.status === 503) setHealth(false);
+    throw Object.assign(new Error(body.error?.message ?? `Request failed (${response.status}).`), {status:response.status});
+  }
   if (path !== '/api/health' && !Array.isArray(body.data)) throw new Error('The API response is missing its data rows.');
   return {...body, elapsed:performance.now()-started, url:url.pathname + url.search, cache:response.headers.get('X-Cache'), serverTiming:response.headers.get('Server-Timing'), cacheAge:response.headers.get('X-Cache-Age-Ms')};
 }
 async function checkHealth() {
-  const status = $('#health-status');
-  try { await api('/api/health'); status.className = 'health-status ok'; status.innerHTML = '<i></i>Database connected'; }
-  catch { status.className = 'health-status failed'; status.innerHTML = '<i></i>Connection unavailable'; }
+  try { await api('/api/health'); setHealth(true); }
+  catch { setHealth(false); }
 }
 function route() { const key = location.hash.slice(1).split('?')[0]; return views[key] || key === 'overview' ? key || 'overview' : 'overview'; }
 function setSidebar(open) {
@@ -125,7 +143,9 @@ async function render(force = false) {
     } catch(error) { if(error.name !== 'AbortError' && version === state.version) { $('#view').innerHTML = errorMarkup(error); bindRetry(); } }
   } else {
     const config = views[key];
-    const page = state.pages[key] ??= {limit:25,offset:0};
+    // Coverage is ordered by gaps first. Show the current 84 organizations
+    // together so the first page does not conceal every successful match.
+    const page = state.pages[key] ??= {limit:key==='coverage'?100:25,offset:0};
     const filters = state.filters[key] ??= Object.fromEntries(config.filters.filter(f=>f.value !== undefined).map(f=>[f.key,f.value]));
     const recorded = filters.quote_scope === 'recorded';
     $('#view').innerHTML = renderFilters(config,filters) + `<div class="view-note ${recorded?'caution':''}">${icon('info')}<span>${recorded?'<strong>Uses recorded prices regardless of availability. Cost scenario; does not establish rentable capacity.</strong> ':''}${escape(activeNote(config,filters))}</span></div><div id="feature-summary"></div><div id="results">${loading()}</div>`;
@@ -204,14 +224,25 @@ function renderFeatureSummary(config,result,filters) {
   }
   if(config.id==='07') return `<div class="metrics">${metric('Organizations shown',number(rows.length),'Current result page','people')}${metric('Jobs represented',number(sum(rows,'total_jobs')),'Across the displayed organizations','layers')}${metric('Matched jobs',number(sum(rows,'matched_jobs')),filters.quote_scope==='recorded'?'Exact saved USD quote; stock ignored':'Exact, available USD quote','coverage',true)}${metric('Fully covered',number(rows.filter(r=>r.all_requested_types_have_a_quote).length),'Every requested type has a quote','check')}</div>`;
   if(config.id==='08' && rows.length && sum(rows,'priced_jobs')===0) return `<div class="view-note caution">${icon('info')}<span><strong>These workloads currently have no eligible prices.</strong> The organizations remain in the results with their full job counts. “Not priced” is a coverage gap, not a zero-dollar estimate.</span></div>`;
-  if(config.id==='09' && rows.length && sum(rows,'comparable_jobs')===0) return `<div class="view-note caution">${icon('info')}<span><strong>No comparable spot/on-demand pairs in these results.</strong> A savings figure requires both modes for the same exact GPU. Inspect a row to see jobs covered by only one mode or neither mode.</span></div>`;
+  if(config.id==='09' && rows.length && sum(rows,'comparable_jobs')===0) {
+    const recorded=filters.quote_scope==='recorded';
+    return `<div class="view-note caution">${icon('info')}<span><strong>${recorded?'No comparable spot/on-demand pairs in these results.':'No available spot/on-demand pairs in these results.'}</strong> A savings figure requires ${recorded?'recorded':'available'} USD quotes for both modes on the same exact GPU. Inspect a row to see jobs covered by only one mode or neither mode.${recorded?'':' You can compare saved prices with availability explicitly ignored.<br><button id="compare-recorded" class="button button-light button-small" style="margin-top:10px">Compare recorded prices</button>'}</span></div>`;
+  }
   return '';
 }
 function moneyPlain(value) { return value===null||value===undefined ? 'Not priced' : '$'+number(value,2); }
-function bindRetry() { $('#retry-button')?.addEventListener('click',()=>{ checkHealth(); render(true); }); }
+function bindRetry() {
+  $('#retry-button')?.addEventListener('click',()=>{ checkHealth(); render(true); });
+  $('#review-filters')?.addEventListener('click',()=>{
+    const form=$('#filter-form');
+    form?.scrollIntoView({block:'center'});
+    $(':invalid',form ?? document)?.focus();
+    if(form && !form.contains(document.activeElement)) $('input,select',form)?.focus();
+  });
+}
 function bindResults() {
   $('#export-csv')?.addEventListener('click',exportCsv);
-  $('#explore-recorded')?.addEventListener('click',()=>{state.filters[state.view].quote_scope='recorded';state.pages[state.view].offset=0;render();});
+  $$('#explore-recorded,#compare-recorded').forEach(button=>button.addEventListener('click',()=>{state.filters[state.view].quote_scope='recorded';state.pages[state.view].offset=0;render();}));
   $('#previous-page')?.addEventListener('click',()=>{ state.pages[state.view].offset=Math.max(0,state.pages[state.view].offset-state.pages[state.view].limit); render(); });
   $('#next-page')?.addEventListener('click',()=>{ state.pages[state.view].offset+=state.pages[state.view].limit; render(); });
   $('#page-size')?.addEventListener('change',event=>{ state.pages[state.view]={limit:Number(event.target.value),offset:0}; render(); });

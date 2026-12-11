@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "source": "lium",
+  "sourceUrl": "https://lium.io/api/public/v1/nodes?include_rented=true",
+  "observedAt": "2026-12-11T17:50:12.769Z",
+  "sha256": "3166d057f0cfd80fd1ae30bf91c5aecc823959c3cf25081a271982ab8cc2ef7e",
+  "bytes": 670823,
+  "sourceUpdatedAt": "2026-12-11T17:49:50.804737Z",
+  "parserVersion": "team-six-table-v1"
+}

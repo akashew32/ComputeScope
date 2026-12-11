@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "parserVersion": "team-six-table-v1",
+  "operation": "rental-match-diagnostics",
+  "completedAt": "2026-12-11T17:51:17.596Z",
+  "counts": {
+    "workload_jobs": 466867,
+    "rental_observations": 2077,
+    "offer_revisions": 1039,
+    "source_captures": 3
+  },
+  "captures": [
+    {
+      "source_name": "lium",
+      "observed_at": "2026-11-12T03:50:48.710Z",
+      "source_updated_at": "2026-11-12T03:50:44.706Z",
+      "observations": 593,
+      "exactly_mapped": 31,
+      "available_exact": 0
+    },
+    {
+      "source_name": "lium",
+      "observed_at": "2026-12-11T16:00:57.240Z",
+      "source_updated_at": "2026-12-11T16:00:49.510Z",
+      "observations": 742,
+      "exactly_mapped": 15,
+      "available_exact": 0
+    },
+    {
+      "source_name": "lium",
+      "observed_at": "2026-12-11T17:50:12.769Z",
+      "source_updated_at": "2026-12-11T17:49:50.804Z",
+      "observations": 742,
+      "exactly_mapped": 15,
+      "available_exact": 1
+    }
+  ],
+  "latestQuotes": [
+    {
+      "source_name": "lium",
+      "exact_gpu": "NVIDIA A100 SXM4 80GB",
+      "rental_mode": "on-demand",
+      "recorded_quotes": 11,
+      "available_quotes": 1,
+      "unavailable_quotes": 10,
+      "unknown_quotes": 0,
+      "minimum_usd_per_gpu_hour": "0.500000",
+      "maximum_usd_per_gpu_hour": "0.999000"
+    },
+    {
+      "source_name": "lium",
+      "exact_gpu": "NVIDIA A100 SXM4 80GB",
+      "rental_mode": "spot",
+      "recorded_quotes": 4,
+      "available_quotes": 0,
+      "unavailable_quotes": 4,
+      "unknown_quotes": 0,
+      "minimum_usd_per_gpu_hour": "0.650000",
+      "maximum_usd_per_gpu_hour": "0.650000"
+    }
+  ],
+  "workloadMappings": [
+    {
+      "native_gpu_name": "A10",
+      "exact_gpu": null,
+      "jobs": 228643
+    },
+    {
+      "native_gpu_name": "A100-SXM4-80GB",
+      "exact_gpu": "NVIDIA A100 SXM4 80GB",
+      "jobs": 169020
+    },
+    {
+      "native_gpu_name": "GPU-series-2",
+      "exact_gpu": null,
+      "jobs": 30397
+    },
+    {
+      "native_gpu_name": "GPU-series-1",
+      "exact_gpu": null,
+      "jobs": 18911
+    },
+    {
+      "native_gpu_name": "H800",
+      "exact_gpu": null,
+      "jobs": 11097
+    },
+    {
+      "native_gpu_name": "A800-SXM4-80GB",
+      "exact_gpu": null,
+      "jobs": 8799
+    }
+  ],
+  "history": {
+    "revisions_with_history": 734,
+    "revisions_with_price_change": 150,
+    "examples": [
+      {
+        "offer_id": "3",
+        "gpu": "RTX 4070 Ti SUPER",
+        "revision": 1,
+        "observed_at": "2026-12-11T16:00:57.240Z",
+        "previous_observed_at": "2026-11-12T03:50:48.710Z",
+        "price_per_gpu_hour": "0.200000",
+        "price_change_pct": "-9.0909090909090909",
+        "currency": "USD"
+      },
+      {
+        "offer_id": "12",
+        "gpu": "RTX 4090",
+        "revision": 1,
+        "observed_at": "2026-12-11T16:00:57.240Z",
+        "previous_observed_at": "2026-11-12T03:50:48.710Z",
+        "price_per_gpu_hour": "0.320000",
+        "price_change_pct": "-15.7894736842105263",
+        "currency": "USD"
+      },
+      {
+        "offer_id": "16",
+        "gpu": "RTX 4090",
+        "revision": 1,
+        "observed_at": "2026-12-11T16:00:57.240Z",
+        "previous_observed_at": "2026-11-12T03:50:48.710Z",
+        "price_per_gpu_hour": "0.340000",
+        "price_change_pct": "-15.0000000000000000",
+        "currency": "USD"
+      },
+      {
+        "offer_id": "21",
+        "gpu": "RTX 5090",
+        "revision": 1,
+        "observed_at": "2026-12-11T16:00:57.240Z",
+        "previous_observed_at": "2026-11-12T03:50:48.710Z",
+        "price_per_gpu_hour": "0.510000",
+        "price_change_pct": "-20.3125000000000000",
+        "currency": "USD"
+      },
+      {
+        "offer_id": "24",
+        "gpu": "RTX 5070 Ti",
+        "revision": 1,
+        "observed_at": "2026-12-11T16:00:57.240Z",
+        "previous_observed_at": "2026-11-12T03:50:48.710Z",
+        "price_per_gpu_hour": "0.200000",
+        "price_change_pct": "-16.6666666666666667",
+        "currency": "USD"
+      }
+    ]
+  },
+  "scopes": {
+    "available": {
+      "coverage": {
+        "organizations": 84,
+        "matched_jobs": 169020,
+        "organizations_with_matches": 39
+      },
+      "exposure": {
+        "organizations": 84,
+        "priced_jobs": 169020,
+        "organizations_with_cost": 39
+      },
+      "comparison": {
+        "organizations": 84,
+        "comparable_jobs": 0,
+        "organizations_with_both_modes": 0
+      },
+      "allocation": {
+        "budget_usd": "1000.00",
+        "organization_budget_fraction": "0.25",
+        "candidate_limit": 500,
+        "decisions": 500,
+        "selected": 69,
+        "skipped_total_budget": 427,
+        "skipped_organization_cap": 4,
+        "final_spend_usd": "1000.00",
+        "remaining_budget_usd": "0.00",
+        "examples": [
+          {
+            "position": "1",
+            "job_id": "8717",
+            "organization_id": "0",
+            "gpu_model": "NVIDIA A100 SXM4 80GB",
+            "scenario_cost_usd": "204.61",
+            "selected": true,
+            "decision": "selected",
+            "cumulative_selected_cost_usd": "204.61",
+            "remaining_budget_usd": "795.39",
+            "organization_selected_cost_so_far_usd": "204.61",
+            "organization_cap_usd": "250.00"
+          },
+          {
+            "position": "2",
+            "job_id": "13129",
+            "organization_id": "1",
+            "gpu_model": "NVIDIA A100 SXM4 80GB",
+            "scenario_cost_usd": "286.49",
+            "selected": false,
+            "decision": "organization_cap",
+            "cumulative_selected_cost_usd": "204.61",
+            "remaining_budget_usd": "795.39",
+            "organization_selected_cost_so_far_usd": "0.00",
+            "organization_cap_usd": "250.00"
+          },
+          {
+            "position": "3",
+            "job_id": "8712",
+            "organization_id": "11",
+            "gpu_model": "NVIDIA A100 SXM4 80GB",
+            "scenario_cost_usd": "35292.67",
+            "selected": false,
+            "decision": "total_budget",
+            "cumulative_selected_cost_usd": "204.61",
+            "remaining_budget_usd": "795.39",
+            "organization_selected_cost_so_far_usd": "0.00",
+            "organization_cap_usd": "250.00"
+          }
+        ]
+      }
+    },
+    "recorded": {
+      "coverage": {
+        "organizations": 84,
+        "matched_jobs": 169020,
+        "organizations_with_matches": 39
+      },
+      "exposure": {
+        "organizations": 84,
+        "priced_jobs": 169020,
+        "organizations_with_cost": 39
+      },
+      "comparison": {
+        "organizations": 84,
+        "comparable_jobs": 169020,
+        "organizations_with_both_modes": 39
+      },
+      "allocation": {
+        "budget_usd": "1000.00",
+        "organization_budget_fraction": "0.25",
+        "candidate_limit": 500,
+        "decisions": 500,
+        "selected": 63,
+        "skipped_total_budget": 434,
+        "skipped_organization_cap": 3,
+        "final_spend_usd": "1000.00",
+        "remaining_budget_usd": "0.00",
+        "examples": [
+          {
+            "position": "1",
+            "job_id": "8717",
+            "organization_id": "0",
+            "gpu_model": "NVIDIA A100 SXM4 80GB",
+            "scenario_cost_usd": "102.41",
+            "selected": true,
+            "decision": "selected",
+            "cumulative_selected_cost_usd": "102.41",
+            "remaining_budget_usd": "897.59",
+            "organization_selected_cost_so_far_usd": "102.41",
+            "organization_cap_usd": "250.00"
+          },
+          {
+            "position": "2",
+            "job_id": "13129",
+            "organization_id": "1",
+            "gpu_model": "NVIDIA A100 SXM4 80GB",
+            "scenario_cost_usd": "143.39",
+            "selected": true,
+            "decision": "selected",
+            "cumulative_selected_cost_usd": "245.80",
+            "remaining_budget_usd": "754.20",
+            "organization_selected_cost_so_far_usd": "143.39",
+            "organization_cap_usd": "250.00"
+          },
+          {
+            "position": "3",
+            "job_id": "8712",
+            "organization_id": "11",
+            "gpu_model": "NVIDIA A100 SXM4 80GB",
+            "scenario_cost_usd": "17664.00",
+            "selected": false,
+            "decision": "total_budget",
+            "cumulative_selected_cost_usd": "245.80",
+            "remaining_budget_usd": "754.20",
+            "organization_selected_cost_so_far_usd": "0.00",
+            "organization_cap_usd": "250.00"
+          }
+        ]
+      }
+    }
+  },
+  "interpretation": {
+    "scope": "Counts describe the configured database at this run, not another hosted database.",
+    "available": "Explicitly available, priced USD, exact hardware, latest source capture and offer revision.",
+    "recorded": "Actual recorded quotes regardless of stock status; cost scenario only, not reservable capacity.",
+    "approval": "Scenario implementation does not establish mentor approval.",
+    "history": "Only observed points within the same offer revision; no synthetic intervening prices."
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T16:33:43.293976+00:00",
+  "checked_at": "2026-12-11T17:58:08.247640+00:00",
   "checks": [
     "Overview renders actual 466,867 workload jobs",
     "Q1 search filters and Q4 offer-history drilldown",
@@ -10,7 +10,7 @@
     "coverage available/recorded scopes, disclosure and data",
     "exposure available/recorded scopes, disclosure and data",
     "spot available/recorded scopes, disclosure and data",
-    "Q10 real recorded-price allocation, budget changes, pagination, SQL dialog, uncached query and CSV export",
+    "Q10 real available and recorded-price allocations, budget changes, pagination, SQL dialog, uncached query and CSV export",
     "390px responsive overview, navigation and budget view; no page overflow"
   ],
   "errors": [],
