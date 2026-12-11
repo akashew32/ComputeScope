@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-12-11T17:35:46.633Z",
+  "refresh_only": true,
+  "steps": [
+    {
+      "step": "refresh_and_analyze",
+      "milliseconds": 152.127625
+    }
+  ],
+  "storage": {
+    "summary_rows": 127,
+    "summary_bytes_including_index": "49152",
+    "allocation_index_bytes": "29843456"
+  }
+}
